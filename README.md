@@ -117,11 +117,52 @@ ruff format .
 
 ---
 
+## Frontend Setup
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+# → http://localhost:5173
+```
+
+The Vite dev server proxies `/api/*` → `http://localhost:8000` automatically — no CORS config needed locally.
+
+### Frontend structure
+
+```
+frontend/src/
+├── App.jsx                  # root — wires sidebar + chat
+├── store/
+│   └── AppContext.jsx        # global state (useReducer)
+├── services/
+│   └── api.js               # all fetch calls to FastAPI
+├── components/
+│   ├── Sidebar.jsx           # PDF upload + document list
+│   ├── Message.jsx           # chat bubble with markdown + sources
+│   ├── ChatInput.jsx         # auto-resizing textarea
+│   ├── EmptyState.jsx        # welcome screen + quick suggestions
+│   └── ErrorToast.jsx        # error notifications
+└── pages/
+    └── ChatPage.jsx          # main chat view
+```
+
+### Build for production
+
+```bash
+npm run build   # outputs to frontend/dist/
+```
+
+Serve `dist/` via any static host (Vercel, Netlify, S3) and point `VITE_API_BASE` at your deployed FastAPI URL.
+
+---
+
 ## Roadmap
 
 - [x] Backend ingest pipeline
 - [x] Backend query pipeline
-- [ ] React frontend
+- [x] React frontend
 - [ ] Auth (Supabase Auth)
 - [ ] Multi-document chat
 - [ ] Streaming responses
